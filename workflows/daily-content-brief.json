@@ -1,0 +1,54 @@
+{
+  "name": "WebNext Jarvis - Daily Content Brief",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "7c9df7e4-2b62-4b7f-a5a1-26d4b2e61c01",
+      "name": "Every day at 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const brand = 'WebNextOnline';\nconst website = 'https://webnextonline.com/';\nconst services = ['WordPress website development', 'Social media marketing', 'Graphic design', 'Video editing'];\nconst ideas = [\n  { angle: 'Problem and solution', service: services[0], hook: 'Is your website turning visitors away?', format: 'carousel or short reel' },\n  { angle: 'Practical tip', service: services[1], hook: 'One simple social-media improvement to try today', format: 'educational graphic' },\n  { angle: 'Portfolio / credibility', service: services[2], hook: 'A design should make your brand easy to remember', format: 'portfolio showcase' }\n];\nreturn [{ json: { date: new Date().toISOString().slice(0,10), brand, website, approvalRequired: true, instructions: 'Draft content only. Do not publish automatically. Require owner approval before publishing.', dailyIdeas: ideas.map((idea, i) => ({ slot: i + 1, ...idea, prompt: 'Create a polished English social post for ' + brand + '. Topic: ' + idea.angle + '. Service: ' + idea.service + '. Hook: ' + idea.hook + '. Format: ' + idea.format + '. Include a concise caption, CTA to ' + website + ', SEO keywords, and a relevant hashtag set. Avoid unsupported claims and use a professional, helpful tone.' })) } }];"
+      },
+      "id": "7c9df7e4-2b62-4b7f-a5a1-26d4b2e61c02",
+      "name": "Create Daily Content Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Every day at 9 AM": {
+      "main": [
+        [
+          {
+            "node": "Create Daily Content Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "timezone": "Asia/Karachi"
+  },
+  "versionId": "e2a6cb77-204f-4d12-bb1d-9af77026a10f",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
